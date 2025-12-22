@@ -1,10 +1,11 @@
+const path = require('path');
+
 module.exports = ({ env }) => ({
+  connection: {
+    client: 'sqlite',
     connection: {
-        client: 'postgres',
-        connection: {
-            connectionString: env('DATABASE_URL')
-        },
-        debug: true,
-        pool: { min: 0, max: 7 },
-    }
+      filename: path.join(__dirname, '..', '.tmp', 'data.db'),
+    },
+    useNullAsDefault: true,
+  },
 });
